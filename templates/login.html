@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="split">
+  <section class="card">
+    <h2>Student Login / Register</h2>
+    <form action="{{ url_for('login') }}" method="POST">
+      <input type="hidden" name="role" value="student" />
+      <label>Username</label>
+      <input type="text" name="username" placeholder="Your username" required />
+      <label>Email</label>
+      <input type="email" name="email" placeholder="you@example.com" required />
+      <p>
+        <a href="{{ url_for('verify_email') }}" target="_blank" rel="noopener noreferrer">Continue to verify email in new tab</a>
+      </p>
+      <label>6-digit Verification Code</label>
+      <input type="text" name="verification_code" maxlength="6" required />
+      <label>Password</label>
+      <input type="password" name="password" required />
+      <button type="submit">Student Login</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Admin Login</h2>
+    <form action="{{ url_for('login') }}" method="POST">
+      <input type="hidden" name="role" value="admin" />
+      <label>Email</label>
+      <input type="email" name="email" value="admin@example.com" required />
+      <label>Password</label>
+      <input type="password" name="password" value="admin123" required />
+      <button type="submit">Admin Login</button>
+    </form>
+  </section>
+</div>
+{% endblock %}
