@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card">
+  <h2>Email Verification</h2>
+  <p>Enter your email below and we will send a 6-digit verification code.</p>
+  <form method="POST" action="{{ url_for('verify_email') }}">
+    <label>Email</label>
+    <input type="email" name="email" value="{{ email or '' }}" placeholder="you@example.com" required />
+    <button type="submit">Send Verification Code</button>
+  </form>
+
+  {% if code_preview %}
+  <p class="note">
+    Development note: SMTP is optional. If SMTP is not configured, the code still appears in server logs.
+    Current generated code for <strong>{{ email }}</strong>: <code>{{ code_preview }}</code>
+  </p>
+  {% endif %}
+</section>
+{% endblock %}
